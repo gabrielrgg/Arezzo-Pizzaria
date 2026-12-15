@@ -4,7 +4,6 @@ import molho from "@/assets/preparo-molho.webp.asset.json";
 import mussarela from "@/assets/preparo-mussarela.webp.asset.json";
 import montada from "@/assets/preparo-montada.webp.asset.json";
 import assada from "@/assets/pizza-assada.webp.asset.json";
-import forno from "@/assets/forno-pietro.webp.asset.json";
 import ingPepperoni from "@/assets/ing-pepperoni.webp.asset.json";
 import ingManjericao from "@/assets/ing-manjericao.webp.asset.json";
 import ingManjericao2 from "@/assets/ing-manjericao2.webp.asset.json";
@@ -47,7 +46,7 @@ export function PrepStory() {
       const mobile = Boolean(c.conditions?.["mobile"]);
       const tl = gsap.timeline({
         defaults: { ease: "power2.inOut" },
-        scrollTrigger: { trigger: el, start: "top top", end: mobile ? "+=220%" : "+=320%", pin: ".prep-stage", scrub: true, anticipatePin: 1 },
+        scrollTrigger: { trigger: el, start: "top top", end: mobile ? "+=185%" : "+=320%", pin: el.querySelector(".prep-stage"), scrub: true, anticipatePin: 1 },
       });
       const txt = (i: number) => `.prep-text-${i}`;
       gsap.set(".prep-text", { autoAlpha: 0, y: 40 });
@@ -83,14 +82,13 @@ export function PrepStory() {
         .set(".prep-pizza-move", { visibility: "hidden" }, "oven")
         .set(".oven-scene", { autoAlpha: 1 }, "oven")
         // 0–20%: settle from overhead onto the belt, retaining a contact shadow.
-        .fromTo(".oven-disc", { attr: { x: 586, y: 223, width: 170, height: 170 } }, { attr: { x: 575, y: 220, width: 164, height: 47 }, duration: 2, immediateRender: false }, "oven")
-        // 20–50%: only the mouth contour occludes the advancing pizza.
-        .to(".oven-disc", { attr: { x: 427, y: 160, width: 164, height: 47 }, duration: 3, ease: "none" }, "oven+=2")
+        .to(".oven-disc", { attr: { x: 427, y: 164 }, duration: 5, ease: "none" }, "oven")
+        .to(".oven-mesh", { x: -20, y: -7, duration: 9, ease: "none" }, "oven")
         .to(".oven-heat", { opacity: 0.8, duration: 1 }, "oven+=4")
         // 50–65%: swap fully behind the mask; editorial cut to exit close-up.
         .set(".oven-raw", { attr: { visibility: "hidden" } }, "oven+=5.5")
         .set(".oven-baked", { attr: { visibility: "visible" } }, "oven+=5.5")
-        .set(".oven-frame", { attr: { "clip-path": "url(#pietro-exit-frame)" } }, "oven+=5.8")
+        .set(".oven-frame", { attr: { "clip-path": el.querySelector(".oven-scene .oven-frame")!.getAttribute("data-exit-clip")! } }, "oven+=5.8")
         .set(".oven-angle", { attr: { transform: "translate(1000 0) scale(-1 1)" } }, "oven+=5.8")
         .set(".oven-camera", { attr: { viewBox: "210 173 345 125" } }, "oven+=5.8")
         .set(".oven-shot", { opacity: 0 }, "oven+=5.8")
@@ -104,7 +102,7 @@ export function PrepStory() {
         .to(txt(3), { autoAlpha: 1, y: 0, duration: 0.3 }, "oven+=9.1")
         .to(".prep-cta", { autoAlpha: 1, y: 0, duration: 0.3 }, "oven+=9.2")
         .to({}, { duration: 1 }, "oven+=9");
-    });
+    }, el.querySelector(".prep-stage")!);
     return () => mm.revert();
   }, []);
 
@@ -113,15 +111,15 @@ export function PrepStory() {
       <div className="hidden motion-reduce:block mx-auto max-w-5xl px-5 py-20 text-cream">
         <h2 className="font-display text-4xl uppercase">Da montagem ao forno. Do forno à sua mesa.</h2>
         <div className="mt-8 grid gap-8 md:grid-cols-3">
-          {[{ src: montada.url, title: "Pizza montada" }, { src: forno.url, title: "Forno Pietro" }, { src: assada.url, title: "Pizza assada" }].map((step) => (
-            <figure key={step.title}><img src={step.src} alt={step.title} width={600} height={600} loading="lazy" className="aspect-square w-full object-contain"/><figcaption className="mt-3 text-center font-bold">{step.title}</figcaption></figure>
+          {(["entrada", "dentro", "saida"] as const).map((step, i) => (
+            <figure key={step}><OvenScene still={step}/><figcaption className="mt-3 text-center font-bold">{["Pizza montada sobre a esteira", "Pizza dentro do forno", "Pizza assada na saída"][i]}</figcaption></figure>
           ))}
         </div>
         <button onClick={() => scrollToId("cardapio")} className={`${btnPrimary} mt-8`}>Escolher meu sabor</button>
       </div>
       <div className="prep-stage motion-reduce:hidden grain relative flex min-h-svh items-center overflow-hidden">
         <div className="warm-glow pointer-events-none absolute inset-0 opacity-70" />
-        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-6 px-5 py-24 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:px-8">
+        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-6 px-5 py-12 md:py-20 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:px-8">
           {/* textos */}
           <div className="relative z-20 grid">
             {MOMENTOS.map((m, i) => (

@@ -23,9 +23,9 @@ export function Highlights({ onPick }: { onPick: (p: Pizza) => void }) {
         </h2>
 
         <div className="mt-12 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-          <div className="order-2 lg:order-1" aria-live="polite">
+          <div className="order-2 min-w-0 lg:order-1" aria-live="polite">
             <AnimatePresence mode="wait" custom={dir}>
-              <motion.div key={p.numero} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -30 }} transition={{ duration: 0.45 }}>
+              <motion.div key={p.numero} className="min-h-[18rem] lg:min-h-[22rem]" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -30 }} transition={{ duration: 0.22 }}>
                 <p className="font-serif text-3xl italic text-gold">Nº {formatNumero(p.numero)}</p>
                 <h3 className="mt-1 flex flex-wrap font-display text-[clamp(3.5rem,9vw,8rem)] uppercase leading-[0.9] text-cream">
                   {p.nome.split("").map((ch, i) => (
@@ -76,26 +76,26 @@ export function Highlights({ onPick }: { onPick: (p: Pizza) => void }) {
 
           <div className="relative order-1 mx-auto aspect-square w-full max-w-[560px] lg:order-2">
             <div className="absolute inset-[12%] rounded-full bg-accent/20 blur-3xl" />
-            <AnimatePresence initial={false} custom={dir}>
+            <AnimatePresence initial={false} mode="wait" custom={dir}>
               <motion.img
                 key={p.numero}
-                src={p.imagem}
+                src={`/images/pizza-${p.nome.toLowerCase()}.webp`}
                 alt={`Pizza ${p.nome}`}
                 loading="lazy"
                 draggable={false}
                 custom={dir}
                 drag="x"
                 dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.6}
+                dragElastic={0.12}
                 onDragEnd={(_, info) => {
                   if (info.offset.x < -60) go(1);
                   else if (info.offset.x > 60) go(-1);
                 }}
-                initial={{ x: dir >= 0 ? 300 : -300, rotate: dir >= 0 ? 120 : -120, opacity: 0, scale: 0.7 }}
+                initial={{ x: dir >= 0 ? 24 : -24, rotate: dir >= 0 ? 5 : -5, opacity: 0, scale: 0.96 }}
                 animate={{ x: 0, rotate: 0, opacity: 1, scale: 1 }}
-                exit={{ x: dir >= 0 ? -300 : 300, rotate: dir >= 0 ? -120 : 120, opacity: 0, scale: 0.7 }}
-                transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
-                className="absolute inset-0 w-full cursor-grab touch-pan-y drop-shadow-[0_40px_50px_rgba(0,0,0,0.6)] active:cursor-grabbing"
+                exit={{ x: dir >= 0 ? -24 : 24, rotate: dir >= 0 ? -5 : 5, opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
+                className="absolute inset-0 h-full w-full object-contain p-[5%] cursor-grab touch-pan-y drop-shadow-[0_40px_50px_rgba(0,0,0,0.6)] active:cursor-grabbing"
               />
             </AnimatePresence>
           </div>

@@ -57,7 +57,7 @@ export function Header() {
           <img src={wordmark.url} alt="Arezzo Pizzaria Delivery" width={110} height={57} className={cn("h-auto transition-all duration-500", scrolled ? "w-20" : "w-28")} />
         </button>
 
-        <nav aria-label="Principal" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
           {LINKS.map((l) => (
             <button
               key={l.id}
@@ -88,7 +88,7 @@ export function Header() {
             </a>
           </Magnetic>
           <button
-            className="grid size-11 place-items-center rounded-full border border-cream/20 text-cream md:hidden"
+            className="grid size-11 place-items-center rounded-full border border-cream/20 text-cream lg:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-label={open ? "Fechar menu" : "Abrir menu"}
@@ -110,7 +110,7 @@ export function Header() {
             animate={{ clipPath: "circle(150% at 92% 0%)" }}
             exit={{ clipPath: "circle(0% at 92% 0%)" }}
             transition={{ duration: 0.6, ease: [0.7, 0, 0.2, 1] }}
-            className="fixed inset-0 top-0 -z-10 flex flex-col justify-center gap-2 bg-ink px-8 md:hidden"
+            className="fixed inset-x-0 top-0 h-dvh overflow-y-auto -z-10 flex flex-col justify-center gap-2 bg-ink px-8 lg:hidden"
           >
             {LINKS.map((l, i) => (
               <motion.button

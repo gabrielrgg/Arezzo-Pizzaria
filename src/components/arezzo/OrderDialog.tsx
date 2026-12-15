@@ -1,3 +1,4 @@
+import { pizzaContour } from "./pizza-contour";
 import { useEffect, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -24,18 +25,19 @@ export function OrderDialog({ pizza, onClose }: { pizza: Pizza | null; onClose: 
 
   return (
     <Dialog open={Boolean(pizza)} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-h-[92svh] overflow-y-auto border-cream/10 bg-charcoal p-0 text-cream sm:max-w-lg sm:rounded-3xl">
+      <DialogContent className="z-[120] flex w-[calc(100%-1.5rem)] max-h-[calc(100dvh-2rem)] flex-col gap-0 overflow-hidden rounded-3xl [&>button]:z-10 [&>button]:grid [&>button]:size-11 [&>button]:place-items-center [&>button]:rounded-full [&>button]:bg-ink border-cream/10 bg-charcoal p-0 text-cream sm:max-w-lg sm:rounded-3xl">
         {pizza && (
           <>
-            <div className="relative grid aspect-square max-h-80 place-items-center overflow-hidden bg-ink">
-              <div className="warm-glow absolute inset-0" />
+            <div data-lenis-prevent className="min-h-0 overflow-y-auto overscroll-contain">
+            <div className="relative grid h-[clamp(96px,17dvh,160px)] w-full place-items-center overflow-hidden">
+
               {pizza.imagem ? (
-                <img src={pizza.imagem} alt={`Pizza ${pizza.nome}`} width={768} height={768} decoding="async" className="relative h-full min-h-0 w-full object-contain" />
+                <img src={[25,28,39,43].includes(pizza.numero) ? `/images/pizza-${pizza.nome.toLowerCase()}.webp` : pizza.imagem} style={[25,28,39,43].includes(pizza.numero) ? undefined : {clipPath: pizzaContour(pizza.numero)}} alt={`Pizza ${pizza.nome}`} width={768} height={768} decoding="async" className="relative aspect-square h-full min-h-0 max-w-full object-contain drop-shadow-lg" />
               ) : (
                 <span className="relative font-display text-8xl text-cream/90">{formatNumero(pizza.numero)}</span>
               )}
             </div>
-            <div className="p-6">
+            <div className="px-5 pb-3 sm:px-6">
               <p className="mb-2 text-xs text-cream/50">Imagens ilustrativas.</p>
               <p className="font-serif text-lg italic text-gold">Nº {formatNumero(pizza.numero)}</p>
               <DialogTitle className="font-display text-4xl uppercase leading-none">{pizza.nome}</DialogTitle>
@@ -74,7 +76,9 @@ export function OrderDialog({ pizza, onClose }: { pizza: Pizza | null; onClose: 
                 </label>
               )}
 
-              <a href={href} target="_blank" rel="noopener noreferrer" className={`${btnWhats} mt-6 w-full`}>
+            </div></div>
+            <div className="shrink-0 border-t border-cream/10 p-3 sm:p-4">
+              <a href={href} target="_blank" rel="noopener noreferrer" className={`${btnWhats} min-h-12 w-full`}>
                 <WhatsIcon /> Continuar no WhatsApp
               </a>
               <p className="mt-3 text-center text-xs text-cream/50">O valor e o prazo de entrega são confirmados pela nossa equipe no WhatsApp.</p>
